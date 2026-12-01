@@ -139,4 +139,41 @@ window.alternarLinha = async (id, ativa) => { await api(`/api/linhas/${id}`, { m
 window.mudarEstado = async (id, estado) => { await api(`/api/veiculos/${id}/estado`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ estadoOperacional: estado }) }); carregarTudo(); };
 window.mudarStatus = async (id, status) => { await api(`/api/ocorrencias/${id}/status`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }); carregarOcorrencias(); };
 
+const formRedisLogin = document.getElementById("form-redis-login");
+if (formRedisLogin) {
+  formRedisLogin.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const resp = await post("/api/redis/login", {
+      usuarioId: f.get("usuarioId"),
+      nome: f.get("nome"),
+      ttlSegundos: Number(f.get("ttlSegundos") || 900),
+    });
+    document.getElementById("out-redis-login").textContent = JSON.stringify(resp, null, 2);
+  });
+}
+
+const btnBuscarLogin = document.getElementById("btn-buscar-login");
+if (btnBuscarLogin) {
+  btnBuscarLogin.addEventListener("click", async () => {
+    const usuarioId = document.querySelector('#form-redis-login input[name="usuarioId"]').value.trim();
+    if (!usuarioId) return;
+    const resp = await api(`/api/redis/login/${encodeURIComponent(usuarioId)}`);
+    document.getElementById("out-redis-login").textContent = JSON.stringify(resp, null, 2);
+  });
+}
+
+const formRedisStats = document.getElementById("form-redis-stats");
+if (formRedisStats) {
+  formRedisStats.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const resp = await post("/api/redis/estatisticas/evento", {
+      usuarioId: f.get("usuarioId"),
+      recurso: f.get("recurso"),
+      itemChave: f.get("itemChave") || undefined,
+    });
+    document.getElementById("out-redis-stats").textContent = JSON.stringify(resp, null, 2);
+  });
+}
 carregarTudo();

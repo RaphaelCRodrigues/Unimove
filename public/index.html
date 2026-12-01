@@ -17,6 +17,7 @@
     <button class="tab" data-tab="localizacoes">Localizações</button>
     <button class="tab" data-tab="ocorrencias">Ocorrências</button>
     <button class="tab" data-tab="relatorios">Relatórios</button>
+    <button class="tab" data-tab="redis">Redis</button>
   </nav>
 </header>
 
@@ -92,6 +93,36 @@
       <div class="card"><h3>Veículos por estado</h3><ul id="rel-estados"></ul></div>
       <div class="card"><h3>Ocorrências por tipo</h3><ul id="rel-tipos"></ul></div>
       <div class="card"><h3>Registros de localização por linha</h3><ul id="rel-locs"></ul></div>
+    </div>
+  </section>
+
+  <!-- REDIS -->
+  <section id="redis" class="painel">
+    <h2>Redis — Cache de Login & Estruturas Probabilísticas</h2>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Cache de Login (TTL)</h3>
+        <form id="form-redis-login">
+          <input name="usuarioId" placeholder="ID do usuário (ex: u01)" required />
+          <input name="nome" placeholder="Nome do usuário" />
+          <input name="ttlSegundos" type="number" value="900" placeholder="TTL (seg)" />
+          <button type="submit">Salvar / Cachear Login</button>
+          <button type="button" id="btn-buscar-login">Consultar Cache</button>
+        </form>
+        <pre id="out-redis-login"></pre>
+      </div>
+
+      <div class="card">
+        <h3>Estatísticas (HLL, Bloom Filter, CMS)</h3>
+        <form id="form-redis-stats">
+          <input name="usuarioId" placeholder="ID usuário (HLL)" required />
+          <input name="recurso" placeholder="Recurso/Linha (CMS, ex: linha-4)" required />
+          <input name="itemChave" placeholder="Item/ID (Bloom Filter, ex: aviso-1)" />
+          <button type="submit">Registrar Evento</button>
+        </form>
+        <pre id="out-redis-stats"></pre>
+      </div>
     </div>
   </section>
 </main>

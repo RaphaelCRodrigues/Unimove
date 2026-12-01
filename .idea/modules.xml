@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/unimove.iml" filepath="$PROJECT_DIR$/.idea/unimove.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Unimove.iml" filepath="$PROJECT_DIR$/Unimove.iml" />
     </modules>
   </component>
 </project>
