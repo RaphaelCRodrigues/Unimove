@@ -14,7 +14,7 @@ totalOcorrencias,
 ORDER BY centralidadeGrau DESC, totalOcorrencias DESC;
 
 // ==========================================
-// 2. Centralidade de Grau (linhas mais críticas por volume de conexões)
+// 2. Recomendação de Reforço de Frota
 // ==========================================
 MATCH (l:Linha)<-[:NA_LINHA]-(o:Ocorrencia)
 WHERE o.tipo IN ["Lotado", "Atraso"]
